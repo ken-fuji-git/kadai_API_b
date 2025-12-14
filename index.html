@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>>画像ダジャレメーカー</title>
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header class="appHeader">
+        <h1>画像ダジャレメーカー</h1>
+        <p class="sub">画像→検出→（翻訳）→ジョークAPI</p>
+    </header>
+
+    <main class="app">
+        <section class="panel controls">
+            <button id="btnPick" class="primary">画像を読み込む</button>
+            <button id="btnClear" class="ghost">クリア</button>
+
+            <!-- 実体は隠す（ボタンから開く） -->
+            <input id="fileInput" type="file" accept="image/*" hidden />
+            <div id="status" class="status">初期化中...</div>
+        </section>
+
+        <section class="panel preview">
+            <div id="emptyHint" class="emptyHint">画像を読み込んでください</div>
+            <img id="previewImg" alt="" />
+        </section>
+
+        <section class="panel">
+            <h2>認識した言葉</h2>
+            <ul id="labels" class="list">
+                <li class="muted">まだ結果がありません</li>
+            </ul>
+        </section>
+
+        <section class="panel">
+            <h2>AI（API）が返した結果</h2>
+            <div id="punResult" class="result muted">まだ結果がありません</div>
+        </section>
+    </main>
+
+    <!-- MediaPipe を使うので module で読み込む -->
+    <script type="module" src="./js/main.js"></script>
+</body>
+
+</html>
